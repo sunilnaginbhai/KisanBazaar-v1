@@ -1,11 +1,17 @@
-# ECOVISION
+# ECOVISION · KisanBazaar v1
 
 A farm-to-market marketplace for farmers, buyers, and administrators.
+
+## What runs where
+
+The [React application](./frontend/App.tsx) uses a [sample product catalog](./frontend/mock/products.ts) and keeps cart state in browser storage. The [Express API](./backend/index.js) handles accounts and authentication with MongoDB. Use the product flows to explore the interface with demo data.
+
+See the [frontend architecture](./frontend/ARCHITECTURE.md) for the module layout.
 
 ## Project structure
 
 ```text
-Project-01/
+KisanBazaar-v1/
 ├── frontend/
 │   ├── App.tsx
 │   ├── components/
@@ -77,7 +83,7 @@ The deployed frontend uses `https://kisanbazaar-v1-backend.onrender.com/api` by 
 `frontend/.env` with `VITE_API_URL` to override the API URL when needed.
 
 For the deployed backend, set the Render environment variable
-`CLIENT_ORIGIN=https://kisanbazaar-v1-1.onrender.com,http://localhost:5173`.
+`CLIENT_ORIGIN` to the actual frontend origin and any local origin you use, separated by a comma.
 To enable the demo buttons on the deployed login page, also set
 `SEED_DEMO_USERS=true`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. Demo access is
 explicitly disabled when `SEED_DEMO_USERS` is not true.
